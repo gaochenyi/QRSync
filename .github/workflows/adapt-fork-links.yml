@@ -1,0 +1,73 @@
+name: Adapt links to fork
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - README.md
+      - README_EN.md
+      - index.html
+      - .github/workflows/adapt-fork-links.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: adapt-fork-links-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  adapt-links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Rewrite GitHub / Pages links to current repository
+        id: rewrite
+        env:
+          OWNER: ${{ github.repository_owner }}
+          REPO: ${{ github.event.repository.name }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import pathlib
+          import re
+
+          owner = os.environ["OWNER"]
+          repo = os.environ["REPO"]
+          pages_new = f"https://{owner}.github.io/{repo}"
+          repo_new = f"https://github.com/{owner}/{repo}"
+
+          patterns = [
+              (re.compile(r"https://[A-Za-z0-9-]+\.github\.io/QRSync"), pages_new),
+              (re.compile(r"https://img\.shields\.io/github/stars/[A-Za-z0-9-]+/QRSync"), f"https://img.shields.io/github/stars/{owner}/{repo}"),
+              (re.compile(r"https://github\.com/[A-Za-z0-9-]+/QRSync"), repo_new),
+          ]
+
+          changed = []
+          for name in ["README.md", "README_EN.md", "index.html"]:
+              path = pathlib.Path(name)
+              if not path.exists():
+                  continue
+              src = path.read_text(encoding="utf-8")
+              dst = src
+              for pattern, replacement in patterns:
+                  dst = pattern.sub(replacement, dst)
+              if dst != src:
+                  path.write_text(dst, encoding="utf-8")
+                  changed.append(name)
+
+          print("changed files:", changed)
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write("changed=" + ("true" if changed else "false") + "\n")
+          PY
+
+      - name: Commit rewritten links
+        if: steps.rewrite.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md README_EN.md index.html
+          git commit -m "docs: 将链接更新为当前 fork 的地址"
+          git push
