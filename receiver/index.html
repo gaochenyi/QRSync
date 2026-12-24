@@ -1063,12 +1063,17 @@
             document.getElementById('kbd-cmd').textContent = isMac ? '⌘' : 'Ctrl';
             document.addEventListener('paste', handlePaste);
             
-            if (typeof ZXing !== 'undefined') {
-                await initCameraList();
-            } else {
+            if (typeof ZXing === 'undefined') {
                 document.getElementById('camera-select').innerHTML = '<option value="">ZXing 库加载失败</option>';
                 document.getElementById('btn-start').disabled = true;
                 document.getElementById('scan-btn-text').textContent = '❌ 库加载失败';
+            } else {
+                const cameraError = getCameraApiError();
+                if (cameraError) {
+                    showCameraUnavailable(cameraError);
+                } else {
+                    await initCameraList();
+                }
             }
             await loadProgress();
         });
@@ -1121,14 +1126,47 @@
         }
         
         // ==================== Camera ====================
-        async function initCameraList() {
-            try {
-                try { 
-                    await navigator.mediaDevices.getUserMedia({ video: true }); 
-                } catch (permErr) { 
-                    console.warn('权限获取失败'); 
+        function getCameraApiError() {
+            if (typeof navigator.mediaDevices === 'undefined' || !navigator.mediaDevices.getUserMedia) {
+                if (window.isSecureContext === false) {
+                    return '当前页面不是安全上下文 (需通过 HTTPS 或 localhost 访问), 浏览器已禁用摄像头 API. 请改用 HTTPS 地址访问本页.';
                 }
-                
+                return '当前浏览器不支持摄像头访问 (缺少 mediaDevices.getUserMedia)';
+            }
+            return '';
+        }
+
+        function describeCameraError(err) {
+            if (!err) return '未知错误';
+            if (err.name === 'NotAllowedError' || err.name === 'SecurityError') return '未获得摄像头权限, 请允许浏览器访问摄像头';
+            if (err.name === 'NotFoundError') return '未找到摄像头';
+            if (err.name === 'NotReadableError') return '摄像头被占用';
+            return err.message || '未知错误';
+        }
+
+        function showCameraUnavailable(message) {
+            const select = document.getElementById('camera-select');
+            select.innerHTML = '<option value="">摄像头不可用</option>';
+            select.disabled = true;
+            document.getElementById('btn-start').disabled = true;
+            document.getElementById('scan-btn-text').textContent = '❌ 摄像头不可用';
+            showCameraStatus('❌ ' + message, 'error');
+        }
+
+        async function initCameraList() {
+            const cameraError = getCameraApiError();
+            if (cameraError) {
+                showCameraUnavailable(cameraError);
+                return;
+            }
+            try {
+                try {
+                    const permissionStream = await navigator.mediaDevices.getUserMedia({ video: true });
+                    permissionStream.getTracks().forEach(track => track.stop());
+                } catch (permErr) {
+                    console.warn('权限获取失败:', permErr);
+                }
+
                 let videoInputDevices = [];
                 try {
                     if (typeof ZXing !== 'undefined' && ZXing.BrowserQRCodeReader) {
@@ -1155,10 +1193,11 @@
                         select.appendChild(option);
                     });
                 } else {
-                    select.innerHTML = '<option value="">未找到摄像头设备</option>';
+                    showCameraUnavailable('未找到摄像头设备');
                 }
             } catch (err) {
-                document.getElementById('camera-select').innerHTML = '<option value="">检测失败</option>';
+                console.error('摄像头检测失败:', err);
+                showCameraUnavailable('摄像头检测失败: ' + describeCameraError(err));
             }
         }
         
@@ -1172,7 +1211,13 @@
                 showFloatingMessage('ZXing 库未加载', true);
                 return;
             }
-            
+
+            const cameraError = getCameraApiError();
+            if (cameraError) {
+                showCameraUnavailable(cameraError);
+                return;
+            }
+
             const deviceId = document.getElementById('camera-select').value;
             try {
                 document.getElementById('btn-start').disabled = true;
@@ -1198,15 +1243,10 @@
                 showCameraStatus('扫描中... 请对准二维码', 'info');
                 showFloatingMessage('📷 摄像头已启动');
             } catch (err) {
-                let errorMsg = '启动失败';
-                if (err.name === 'NotAllowedError') errorMsg = '请允许摄像头权限';
-                else if (err.name === 'NotFoundError') errorMsg = '未找到摄像头';
-                else if (err.name === 'NotReadableError') errorMsg = '摄像头被占用';
-                else errorMsg = err.message;
-                
+                const errorMsg = describeCameraError(err);
+                await stopCamera();
                 showCameraStatus('❌ ' + errorMsg, 'error');
                 showFloatingMessage('⚠️ ' + errorMsg, true);
-                await stopCamera();
             }
         }
         
@@ -1227,6 +1267,7 @@
             codeReader = null;
             
             document.getElementById('scan-section-wrapper').classList.remove('active');
+            if (getCameraApiError()) return;
             document.getElementById('scan-btn-text').textContent = '🚀 开始扫描';
             document.getElementById('btn-start').disabled = false;
             showCameraStatus('扫描已停止', 'info');
