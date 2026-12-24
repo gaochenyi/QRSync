@@ -1387,11 +1387,15 @@
                     showCameraStatus(`✅ 成功接收数据分片 ${chunk.i + 1}/${fileInfo.totalChunks}`, 'success');
                 }
                 
-                // 检查是否完成
+                // 检查是否完成: 发送端最后一个二维码才是文件名分片,
+                // 数据分片收齐后需保持扫描, 等文件名分片也接收完再停止摄像头
                 if (fileInfo && fileInfo.totalChunks > 0 && receivedChunks.size >= fileInfo.totalChunks) {
                     document.getElementById('btn-reassemble').disabled = false;
-                    showFloatingMessage(fileInfo.filename !== '未知文件' ? '🎉 接收完成！' : '📦 数据块已全部接收（可重组下载）');
-                    setTimeout(() => stopCamera(), 500);
+                    const hasFileName = fileInfo.filename && fileInfo.filename !== '未知文件';
+                    if (hasFileName) {
+                        showFloatingMessage('🎉 接收完成！');
+                        setTimeout(() => stopCamera(), 500);
+                    }
                 }
             } catch (err) {
                 console.error('处理失败:', err);
