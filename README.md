@@ -12,7 +12,7 @@
   <img src="https://img.shields.io/badge/Chinese-Supported-orange" alt="中文支持">
   <img src="https://img.shields.io/badge/English-Supported-blueviolet" alt="英文支持">
   <img src="https://img.shields.io/badge/License-MIT-green" alt="License">
-  <img src="https://img.shields.io/github/stars/huiihao/QRSync?style=social" alt="GitHub Stars">
+  <img src="https://img.shields.io/github/stars/gaochenyi/QRSync?style=social" alt="GitHub Stars">
 </p>
 
 <p align="center">
@@ -36,7 +36,7 @@
 
 ## 🌐 在线体验
 
-**👉 [点击访问 QRSync](https://huiihao.github.io/QRSync/)**
+**👉 [点击访问 QRSync](https://gaochenyi.github.io/QRSync/)**
 
 > 下载本仓库压缩包，页面加载完成后即可断开网络离线使用。
 
@@ -81,9 +81,9 @@
 
 ## 🚀 快速开始
 
-**发送方：** 打开 [发送端](https://huiihao.github.io/QRSync/sender/index.html) → 选择文件 → 点击「生成二维码」→ 按顺序展示二维码
+**发送方：** 打开 [发送端](https://gaochenyi.github.io/QRSync/sender/index.html) → 选择文件 → 点击「生成二维码」→ 按顺序展示二维码
 
-**接收方：** 打开 [接收端](https://huiihao.github.io/QRSync/receiver/index.html) → 允许摄像头权限 → 按顺序扫描二维码 → 下载文件
+**接收方：** 打开 [接收端](https://gaochenyi.github.io/QRSync/receiver/index.html) → 允许摄像头权限 → 按顺序扫描二维码 → 下载文件
 
 ---
 
@@ -91,7 +91,7 @@
 
 ### 📤 发送文件
 
-1. 打开 **[发送端](https://huiihao.github.io/QRSync/sender/index.html)**
+1. 打开 **[发送端](https://gaochenyi.github.io/QRSync/sender/index.html)**
 2. 点击或拖拽选择要传输的文件
 3. 调整分片大小和二维码尺寸（可选，默认值适用于大多数场景）
 4. 点击「生成二维码」按钮
@@ -103,7 +103,7 @@
 
 ### 📥 接收文件
 
-1. 打开 **[接收端](https://huiihao.github.io/QRSync/receiver/index.html)**
+1. 打开 **[接收端](https://gaochenyi.github.io/QRSync/receiver/index.html)**
 2. 点击「开始扫描」按钮，允许摄像头权限
 3. 按顺序扫描所有数据二维码
 4. 最后扫描文件名二维码（橙色边框标识）
@@ -176,7 +176,7 @@
 ### 方法二：本地服务器
 
 ```bash
-git clone https://github.com/huiihao/QRSync.git
+git clone https://github.com/gaochenyi/QRSync.git
 cd QRSync
 
 # Python

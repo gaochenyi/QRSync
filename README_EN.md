@@ -12,7 +12,7 @@
   <img src="https://img.shields.io/badge/Chinese-Supported-orange" alt="Chinese Supported">
   <img src="https://img.shields.io/badge/English-Supported-blueviolet" alt="English Supported">
   <img src="https://img.shields.io/badge/License-MIT-green" alt="License">
-  <img src="https://img.shields.io/github/stars/huiihao/QRSync?style=social" alt="GitHub Stars">
+  <img src="https://img.shields.io/github/stars/gaochenyi/QRSync?style=social" alt="GitHub Stars">
 </p>
 
 <p align="center">
@@ -36,7 +36,7 @@
 
 ## 🌐 Online Demo
 
-**👉 [Visit QRSync](https://huiihao.github.io/QRSync/)**
+**👉 [Visit QRSync](https://gaochenyi.github.io/QRSync/)**
 
 > Download the repository, load the page, then disconnect — it works fully offline.
 
@@ -81,9 +81,9 @@
 
 ## 🚀 Quick Start
 
-**Sender:** Open [Sender](https://huiihao.github.io/QRSync/sender/index.html) → Select file → Click "Generate QR Codes" → Display codes in order
+**Sender:** Open [Sender](https://gaochenyi.github.io/QRSync/sender/index.html) → Select file → Click "Generate QR Codes" → Display codes in order
 
-**Receiver:** Open [Receiver](https://huiihao.github.io/QRSync/receiver/index.html) → Allow camera → Scan codes in order → Download file
+**Receiver:** Open [Receiver](https://gaochenyi.github.io/QRSync/receiver/index.html) → Allow camera → Scan codes in order → Download file
 
 ---
 
@@ -91,7 +91,7 @@
 
 ### 📤 Sending Files
 
-1. Open the **[Sender Page](https://huiihao.github.io/QRSync/sender/index.html)**
+1. Open the **[Sender Page](https://gaochenyi.github.io/QRSync/sender/index.html)**
 2. Click or drag to select the file you want to transfer
 3. Adjust chunk size and QR code dimensions (optional; defaults work for most cases)
 4. Click "Generate QR Codes"
@@ -103,7 +103,7 @@
 
 ### 📥 Receiving Files
 
-1. Open the **[Receiver Page](https://huiihao.github.io/QRSync/receiver/index.html)**
+1. Open the **[Receiver Page](https://gaochenyi.github.io/QRSync/receiver/index.html)**
 2. Click "Start Scanning" and allow camera permissions
 3. Scan all data QR codes in order
 4. Finally scan the filename QR code (identified by an orange border)
@@ -176,7 +176,7 @@
 ### Method 2: Local Server
 
 ```bash
-git clone https://github.com/huiihao/QRSync.git
+git clone https://github.com/gaochenyi/QRSync.git
 cd QRSync
 
 # Python
